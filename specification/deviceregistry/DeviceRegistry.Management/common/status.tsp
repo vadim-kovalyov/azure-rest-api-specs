@@ -28,3 +28,45 @@ model StatusConfig {
 @doc("Defines the status config error properties.")
 @added(Versions.v2025_07_01_preview)
 model StatusError is Error;
+
+@doc("Defines the health state of the resource.")
+@added(Versions.v2026_02_01_preview)
+union HealthStatus {
+  @doc("Resource state is unknown.")
+  Unknown: "Unknown",
+
+  @doc("Resource is Available and functioning as expected.")
+  Available: "Available",
+
+  @doc("Resource health is degraded.")
+  Degraded: "Degraded",
+
+  @doc("Resource is not functioning as expected.")
+  Unavailable: "Unavailable",
+
+  string,
+}
+
+@doc("Represents the health state of a resource.")
+@added(Versions.v2026_02_01_preview)
+model HealthState {
+  @visibility(Lifecycle.Read)
+  @doc("The high-level health status of the resource.")
+  status?: HealthStatus;
+
+  @visibility(Lifecycle.Read)
+  @doc("The timestamp (RFC3339) when the health status last changed.")
+  lastTransitionTime?: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("The timestamp (RFC3339) when the health status was last updated, even if the status did not change.")
+  lastUpdateTime?: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("A human-readable message describing the last transition.")
+  message?: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("Unique, CamelCase reason code describing the cause of the last health state transition.")
+  reasonCode?: string;
+}

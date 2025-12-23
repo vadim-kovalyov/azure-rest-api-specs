@@ -360,6 +360,11 @@ model NamespaceAssetStatus {
   @visibility(Lifecycle.Read)
   @Azure.ResourceManager.identifiers(#[])
   managementGroups?: NamespaceAssetStatusManagementGroup[];
+
+  @doc("The health state of the asset.")
+  @added(Versions.v2026_02_01_preview)
+  @visibility(Lifecycle.Read)
+  healthState?: HealthState;
 }
 
 @doc("Defines the asset status dataset properties.")
